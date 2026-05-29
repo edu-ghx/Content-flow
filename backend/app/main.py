@@ -3,13 +3,27 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 
 from app.core.config import settings
-from app.core.database import get_db
+from app.core.database import get_db, Base, engine
+from app.api.content import router as content_router
+
+# 导入模型，确保 SQLAlchemy 能识别表结构
+from app.models import Content
+
 
 app = FastAPI(
-    title="ContentFlow API",
+    title=settings.APP_NAME,
     description="多平台智能内容发布工具后端接口",
-    version="0.1.0"
+    version=settings.APP_VERSION
 )
+
+
+@app.on_event("startup")
+def on_startup():
+    Base.metadata.create_all(bind=engine)
+
+
+app.include_router(content_router)
+
 
 @app.get("/")
 def root():
@@ -17,11 +31,13 @@ def root():
         "message": "ContentFlow API is running"
     }
 
+
 @app.get("/health")
 def health_check():
     return {
         "status": "ok"
     }
+
 
 @app.get("/db-test")
 def db_test(db: Session = Depends(get_db)):
