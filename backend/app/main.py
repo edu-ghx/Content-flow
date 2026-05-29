@@ -6,9 +6,10 @@ from app.core.config import settings
 from app.core.database import get_db, Base, engine
 from app.api.content import router as content_router
 from app.api.adapt import router as adapt_router
+from app.api.publish import router as publish_router
 
 # 导入模型，确保 SQLAlchemy 能识别表结构
-from app.models import Content,PlatformContent
+from app.models import Content,PlatformContent,PublishTask
 
 
 app = FastAPI(
@@ -25,7 +26,7 @@ def on_startup():
 
 app.include_router(content_router)
 app.include_router(adapt_router)
-
+app.include_router(publish_router)
 
 @app.get("/")
 def root():
