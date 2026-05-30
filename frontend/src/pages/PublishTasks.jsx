@@ -27,6 +27,11 @@ function PublishTasks() {
       title: "ID",
       dataIndex: "id",
       width: 80,
+      },
+    {
+        title: "失败原因",
+        dataIndex: "error_msg",
+        render: (value) => value || "-",
     },
     {
       title: "平台",
