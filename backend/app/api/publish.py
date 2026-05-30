@@ -4,9 +4,13 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.schemas.publish import MockPublishRequest, PublishTaskResponse
-from app.services.publish_service import mock_publish, list_publish_tasks, get_publish_task
-
+from app.schemas.publish import MockPublishRequest, PublishRequest, PublishTaskResponse
+from app.services.publish_service import (
+    mock_publish,
+    publish_content,
+    list_publish_tasks,
+    get_publish_task,
+)
 
 router = APIRouter(prefix="/api/publish", tags=["发布管理"])
 
@@ -18,6 +22,13 @@ def mock_publish_api(request: MockPublishRequest, db: Session = Depends(get_db))
         platform_content_id=request.platform_content_id
     )
 
+@router.post("", response_model=PublishTaskResponse, summary="发布平台内容")
+def publish_content_api(request: PublishRequest, db: Session = Depends(get_db)):
+    return publish_content(
+        db=db,
+        platform_content_id=request.platform_content_id,
+        publish_mode=request.publish_mode,
+    )
 
 @router.get("/tasks", response_model=List[PublishTaskResponse], summary="获取发布任务列表")
 def list_publish_tasks_api(

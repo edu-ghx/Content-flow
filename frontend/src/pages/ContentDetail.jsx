@@ -7,7 +7,9 @@ import {
   Divider,
   Empty,
   message,
-  Row,
+  Modal,
+    Row,
+  Select,
   Space,
   Tag,
   Typography,
@@ -16,7 +18,7 @@ import { ThunderboltOutlined, ToolOutlined } from "@ant-design/icons";
 import { useParams } from "react-router-dom";
 import { getContentDetail } from "../api/content";
 import { adaptContent, adaptContentWithAI } from "../api/adapt";
-import { mockPublish } from "../api/publish";
+import { publishContent } from "../api/publish";
 
 const { Paragraph, Text } = Typography;
 
@@ -55,6 +57,9 @@ function ContentDetail() {
   const [loading, setLoading] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
   const [publishingId, setPublishingId] = useState(null);
+  const [publishModalOpen, setPublishModalOpen] = useState(false);
+  const [selectedPlatformContent, setSelectedPlatformContent] = useState(null);
+  const [publishMode, setPublishMode] = useState("mock");
 
   const loadContent = async () => {
     try {
@@ -102,19 +107,42 @@ function ContentDetail() {
     }
   };
 
-  const handleMockPublish = async (platformContentId) => {
-    try {
-      setPublishingId(platformContentId);
-      const result = await mockPublish({
-        platform_content_id: platformContentId,
-      });
-      message.success(`模拟发布成功：${platformNameMap[result.platform] || result.platform}`);
-    } catch (error) {
-      message.error("模拟发布失败");
-    } finally {
-      setPublishingId(null);
+  const openPublishModal = (platformContent) => {
+  setSelectedPlatformContent(platformContent);
+  setPublishMode("mock");
+  setPublishModalOpen(true);
+};
+
+const handlePublish = async () => {
+  if (!selectedPlatformContent) {
+    return;
+  }
+
+  try {
+    setPublishingId(selectedPlatformContent.id);
+
+    const result = await publishContent({
+      platform_content_id: selectedPlatformContent.id,
+      publish_mode: publishMode,
+    });
+
+    if (result.status === "success") {
+      message.success(
+        `${platformNameMap[result.platform] || result.platform} 发布任务完成`
+      );
+    } else {
+      message.warning(result.error_msg || "发布任务未完成");
     }
-  };
+
+    setPublishModalOpen(false);
+    setSelectedPlatformContent(null);
+  } catch (error) {
+    console.error("Publish error:", error);
+    message.error("发布失败");
+  } finally {
+    setPublishingId(null);
+  }
+};
 
   if (!content) {
     return <div className="page">加载中...</div>;
@@ -205,14 +233,14 @@ function ContentDetail() {
                     </Space>
                   }
                   extra={
-                    <Button
-                      type="primary"
-                      size="small"
-                      loading={publishingId === item.id}
-                      onClick={() => handleMockPublish(item.id)}
+                   <Button
+                        type="primary"
+                        size="small"
+                        loading={publishingId === item.id}
+                        onClick={() => openPublishModal(item)}
                     >
-                      模拟发布
-                    </Button>
+  发布
+</Button>
                   }
                 >
                   <h3 className="platform-title">{item.adapted_title}</h3>
@@ -236,7 +264,58 @@ function ContentDetail() {
             ))}
           </Row>
         )}
-      </div>
+          </div>
+          
+          <Modal
+  title="选择发布模式"
+  open={publishModalOpen}
+  onOk={handlePublish}
+  onCancel={() => {
+    setPublishModalOpen(false);
+    setSelectedPlatformContent(null);
+  }}
+  okText="确认发布"
+  cancelText="取消"
+  confirmLoading={publishingId === selectedPlatformContent?.id}
+>
+  <Space direction="vertical" style={{ width: "100%" }} size="middle">
+    <div>
+      <div style={{ marginBottom: 8, fontWeight: 600 }}>目标平台</div>
+      <Tag color={platformColorMap[selectedPlatformContent?.platform] || "default"}>
+        {platformNameMap[selectedPlatformContent?.platform] ||
+          selectedPlatformContent?.platform}
+      </Tag>
+    </div>
+
+    <div>
+      <div style={{ marginBottom: 8, fontWeight: 600 }}>发布模式</div>
+      <Select
+        value={publishMode}
+        onChange={setPublishMode}
+        style={{ width: "100%" }}
+        options={[
+          {
+            value: "mock",
+            label: "模拟发布：生成模拟发布结果，适合 Demo 演示",
+          },
+          {
+            value: "assisted",
+            label: "半自动发布：生成平台创作入口，用户手动确认发布",
+          },
+          {
+            value: "official",
+            label: "官方 API 发布：预留真实平台接口",
+          },
+        ]}
+      />
+    </div>
+
+    <div style={{ color: "#6b7280", lineHeight: 1.7 }}>
+      当前系统采用混合发布引擎。对于开放接口明确的平台，可扩展官方 API 发布；
+      对于暂不适合直接自动发布的平台，可使用半自动发布；比赛演示时也可以使用模拟发布兜底。
+    </div>
+  </Space>
+</Modal>
     </div>
   );
 }

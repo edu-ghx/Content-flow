@@ -1,7 +1,8 @@
 from app.models.platform_content import PlatformContent
+from app.publishers.base import BasePublisher
 
 
-class MockPublisher:
+class MockPublisher(BasePublisher):
     publish_type = "mock"
 
     def publish(self, platform_content: PlatformContent) -> dict:
@@ -15,5 +16,5 @@ class MockPublisher:
             "status": "success",
             "publish_type": self.publish_type,
             "result_url": mock_url,
-            "error_msg": None
+            "error_msg": None,
         }

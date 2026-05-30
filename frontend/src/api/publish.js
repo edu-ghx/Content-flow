@@ -7,3 +7,7 @@ export function mockPublish(data) {
 export function getPublishTasks(params) {
   return request.get("/api/publish/tasks", { params });
 }
+
+export function publishContent(data) {
+  return request.post("/api/publish", data);
+}
