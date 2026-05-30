@@ -11,6 +11,11 @@ class Settings(BaseSettings):
     MYSQL_PASSWORD: str = "root"
     MYSQL_DATABASE: str = "content_flow"
 
+    AI_API_KEY: str = ""
+    AI_BASE_URL: str = ""
+    AI_MODEL: str = "deepseek-chat"
+    AI_ENABLE: bool = False
+
     @property
     def database_url(self) -> str:
         return (
