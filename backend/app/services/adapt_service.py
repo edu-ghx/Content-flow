@@ -38,17 +38,29 @@ def adapt_content(db: Session, content_id: int, platforms: List[str]) -> List[Pl
             tags=tags
         )
 
-        platform_content = PlatformContent(
-            content_id=content.id,
-            platform=adapted["platform"],
-            adapted_title=adapted["adapted_title"],
-            adapted_body=adapted["adapted_body"],
-            adapted_tags=adapted["adapted_tags"],
-            style=adapted["style"],
-            style_score=adapted["style_score"]
-        )
+        platform_content = db.query(PlatformContent).filter(
+            PlatformContent.content_id == content.id,
+            PlatformContent.platform == adapted["platform"]
+        ).first()
 
-        db.add(platform_content)
+        if platform_content:
+            platform_content.adapted_title = adapted["adapted_title"]
+            platform_content.adapted_body = adapted["adapted_body"]
+            platform_content.adapted_tags = adapted["adapted_tags"]
+            platform_content.style = adapted["style"]
+            platform_content.style_score = adapted["style_score"]
+        else:
+            platform_content = PlatformContent(
+                content_id=content.id,
+                platform=adapted["platform"],
+                adapted_title=adapted["adapted_title"],
+                adapted_body=adapted["adapted_body"],
+                adapted_tags=adapted["adapted_tags"],
+                style=adapted["style"],
+                style_score=adapted["style_score"]
+            )
+            db.add(platform_content)
+
         results.append(platform_content)
 
     db.commit()

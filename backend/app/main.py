@@ -7,6 +7,7 @@ from app.core.database import get_db, Base, engine
 from app.api.content import router as content_router
 from app.api.adapt import router as adapt_router
 from app.api.publish import router as publish_router
+from fastapi.middleware.cors import CORSMiddleware
 
 # 导入模型，确保 SQLAlchemy 能识别表结构
 from app.models import Content,PlatformContent,PublishTask
@@ -17,7 +18,16 @@ app = FastAPI(
     description="多平台智能内容发布工具后端接口",
     version=settings.APP_VERSION
 )
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.on_event("startup")
 def on_startup():
