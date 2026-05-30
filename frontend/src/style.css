@@ -6,21 +6,126 @@ body {
 
 .page {
   padding: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 20px;
 }
 
 .page-title {
-  margin-bottom: 20px;
+  margin-bottom: 6px;
   font-size: 24px;
   font-weight: 700;
+  color: #1f2937;
 }
 
-.card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 20px;
+.page-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.section-card {
+  margin-bottom: 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.source-title {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 22px;
+  color: #111827;
+}
+
+.source-body {
+  font-size: 15px;
+  color: #374151;
 }
 
 .content-preview {
   white-space: pre-wrap;
-  line-height: 1.7;
+  line-height: 1.8;
+}
+
+.action-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.platform-checkboxes {
+  margin-top: 12px;
+}
+
+.result-section {
+  margin-top: 24px;
+}
+
+.platform-card {
+  height: 100%;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.platform-card .ant-card-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+}
+
+.platform-title {
+  min-height: 48px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #111827;
+}
+
+.platform-body {
+  flex: 1;
+  max-height: 360px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: 14px;
+  color: #374151;
+  padding-right: 8px;
+}
+
+.platform-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.platform-body::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 999px;
+}
+
+.platform-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 16px;
+  }
+
+  .action-panel {
+    align-items: flex-start;
+  }
+
+  .platform-card .ant-card-body {
+    min-height: auto;
+  }
+
+  .platform-body {
+    max-height: none;
+  }
 }
