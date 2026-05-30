@@ -4,7 +4,7 @@ from typing import Dict, List
 from openai import OpenAI
 
 from app.core.config import settings
-
+from app.services.llamaindex_profile_service import get_platform_profile_by_llamaindex
 
 PLATFORM_PROFILES = {
     "wechat": {
@@ -49,10 +49,17 @@ def build_ai_prompt(title: str, body: str, tags: List[str], platform: str) -> st
         raise ValueError(f"暂不支持平台：{platform}")
 
     tags_text = "、".join(tags) if tags else "无"
+    platform_profile_text = get_platform_profile_by_llamaindex(platform)
 
     return f"""
 你是一个专业的新媒体内容运营助手。请根据目标平台的内容风格，将用户的原始内容改写成适合发布的版本。
 
+以下是通过 LlamaIndex 平台画像知识库检索得到的目标平台规则，请优先参考：
+
+【平台画像知识】
+{platform_profile_text}
+
+【目标平台基础信息】
 目标平台：{profile["name"]}
 平台风格：{profile["style"]}
 标题要求：{profile["title_rule"]}
@@ -60,6 +67,7 @@ def build_ai_prompt(title: str, body: str, tags: List[str], platform: str) -> st
 标签要求：{profile["tag_rule"]}
 标题最大长度：{profile["title_max_length"]} 字以内
 
+【原始内容】
 原始标题：
 {title}
 
@@ -69,6 +77,7 @@ def build_ai_prompt(title: str, body: str, tags: List[str], platform: str) -> st
 原始标签：
 {tags_text}
 
+【输出要求】
 请严格输出 JSON，不要输出任何解释文字，不要使用 Markdown 代码块。
 JSON 格式如下：
 {{
