@@ -17,6 +17,10 @@ body {
   margin-bottom: 20px;
 }
 
+.publish-table .ant-table-thead > tr > th {
+  white-space: nowrap;
+}
+
 .page-title {
   margin-bottom: 6px;
   font-size: 24px;
