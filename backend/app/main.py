@@ -9,7 +9,8 @@ from app.api.adapt import router as adapt_router
 from app.api.publish import router as publish_router
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.platform_config import router as platform_config_router
-
+from app.api.wechat import router as wechat_router
+# 
 # 导入模型，确保 SQLAlchemy 能识别表结构
 from app.models import Content, PlatformContent, PublishTask, PlatformConfig
 
@@ -39,6 +40,7 @@ app.include_router(content_router)
 app.include_router(adapt_router)
 app.include_router(publish_router)
 app.include_router(platform_config_router)
+app.include_router(wechat_router)
 
 @app.get("/")
 def root():

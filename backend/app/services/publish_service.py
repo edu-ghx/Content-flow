@@ -9,6 +9,8 @@ from app.models.publish_task import PublishTask
 from app.publishers.mock import MockPublisher
 from app.publishers import get_publisher
 
+from app.publishers.official import OfficialPublisher
+
 def mock_publish(db: Session, platform_content_id: int) -> PublishTask:
     platform_content = (
         db.query(PlatformContent)
@@ -90,8 +92,10 @@ def publish_content(db: Session, platform_content_id: int, publish_mode: str = "
 
     if platform_content is None:
         raise HTTPException(status_code=404, detail="平台适配内容不存在")
-
-    publisher = get_publisher(publish_mode)
+    if publish_mode == "official":
+        publisher = OfficialPublisher(db=db)
+    else:
+        publisher = get_publisher(publish_mode)
 
     if publisher is None:
         raise HTTPException(status_code=400, detail=f"不支持的发布模式：{publish_mode}")
