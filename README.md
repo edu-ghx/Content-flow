@@ -313,7 +313,7 @@ Content-flow
 ### 1. 克隆项目
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/edu-ghx/Content-flow
 cd Content-flow
 ```
 
@@ -614,11 +614,7 @@ http://localhost:5173/
 
 ## 十六、Demo 视频
 
-Demo 视频链接：
-
-```text
-待补充
-```
+Demo 视频链接：[ContentFlow 多平台智能内容发布工具 Demo](https://www.bilibili.com/video/BV13DVS6bEc3/)
 
 ---
 
