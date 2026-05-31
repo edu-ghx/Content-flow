@@ -1,9 +1,11 @@
 import { Link, Navigate, Route, Routes } from "react-router-dom";
 import { Layout, Menu } from "antd";
+import PlatformConfig from "./pages/PlatformConfig";
 import {
   EditOutlined,
   FileTextOutlined,
   SendOutlined,
+  SettingOutlined,
 } from "@ant-design/icons";
 
 import ContentCreate from "./pages/ContentCreate";
@@ -19,6 +21,11 @@ function App() {
       key: "/contents",
       icon: <FileTextOutlined />,
       label: <Link to="/contents">内容列表</Link>,
+    },
+    {
+    key: "/platform-config",
+    icon: <SettingOutlined />,
+    label: <Link to="/platform-config">平台配置</Link>,
     },
     {
       key: "/contents/create",
@@ -56,6 +63,7 @@ function App() {
             <Route path="/contents/create" element={<ContentCreate />} />
             <Route path="/contents/:id" element={<ContentDetail />} />
             <Route path="/publish/tasks" element={<PublishTasks />} />
+            <Route path="/platform-config" element={<PlatformConfig />} />
           </Routes>
         </Content>
       </Layout>
